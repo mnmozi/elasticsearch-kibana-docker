@@ -1,0 +1,285 @@
+# Click the Variables button, above, to create your own variables.
+
+PUT _ilm/policy/2days-policy
+{
+  "policy": {
+    "phases": {
+      "hot": {
+        "min_age": "0ms",
+        "actions": {
+          "rollover": {
+            "max_size": "10GB",
+            "max_age": "2d"
+          }
+        }
+      },
+      "delete": {
+        "min_age": "1m",
+        "actions": {
+          "delete": {}
+        }
+      }
+    }
+  }
+}
+
+PUT _index_template/business-logs
+{
+  "index_patterns": [
+    "business-logs-*"
+  ], // Pattern for matching index names
+  "template": {
+    "settings": {
+      "index": {
+        "lifecycle": {
+          "name": "2days-policy", // Name of the lifecycle policy
+          "rollover_alias": "business-logs" // Rollover alias
+        },
+        // Other settings like number_of_shards, number_of_replicas, etc.
+        "number_of_shards": "1",
+        "number_of_replicas": "1"
+      }
+    }
+  }
+}
+PUT /business-logs-000001 
+{
+  "aliases": {
+    "business-logs": {
+      "is_write_index": true // Indicates this is the write index for the alias
+    }
+  }
+}
+
+
+PUT _index_template/academy-web-logs
+{
+  "index_patterns": [
+    "academy-web-logs-*"
+  ], // Pattern for matching index names
+  "template": {
+    "settings": {
+      "index": {
+        "lifecycle": {
+          "name": "2days-policy", // Name of the lifecycle policy
+          "rollover_alias": "academy-web-logs" // Rollover alias
+        },
+        // Other settings like number_of_shards, number_of_replicas, etc.
+        "number_of_shards": "1",
+        "number_of_replicas": "1"
+      }
+    }
+  }
+}
+PUT /academy-web-logs-000001 
+{
+  "aliases": {
+    "academy-web-logs": {
+      "is_write_index": true // Indicates this is the write index for the alias
+    }
+  }
+}
+
+
+PUT _index_template/academy-cms-logs
+{
+  "index_patterns": [
+    "academy-cms-logs-*"
+  ], // Pattern for matching index names
+  "template": {
+    "settings": {
+      "index": {
+        "lifecycle": {
+          "name": "2days-policy", // Name of the lifecycle policy
+          "rollover_alias": "academy-cms-logs" // Rollover alias
+        },
+        // Other settings like number_of_shards, number_of_replicas, etc.
+        "number_of_shards": "1",
+        "number_of_replicas": "1"
+      }
+    }
+  }
+}
+PUT /academy-cms-logs-000001 
+{
+  "aliases": {
+    "academy-cms-logs": {
+      "is_write_index": true // Indicates this is the write index for the alias
+    }
+  }
+}
+
+
+
+PUT _index_template/search-catalina
+{
+  "index_patterns": [
+    "search-catalina-*"
+  ], // Pattern for matching index names
+  "template": {
+    "settings": {
+      "index": {
+        "lifecycle": {
+          "name": "2days-policy", // Name of the lifecycle policy
+          "rollover_alias": "search-catalina" // Rollover alias
+        },
+        // Other settings like number_of_shards, number_of_replicas, etc.
+        "number_of_shards": "1",
+        "number_of_replicas": "1"
+      }
+    }
+  }
+}
+PUT /search-catalina-000001 
+{
+  "aliases": {
+    "search-catalina": {
+      "is_write_index": true // Indicates this is the write index for the alias
+    }
+  }
+}
+
+
+
+PUT _index_template/snap-web-catalina
+{
+  "index_patterns": [
+    "snap-web-catalina-*"
+  ], // Pattern for matching index names
+  "template": {
+    "settings": {
+      "index": {
+        "lifecycle": {
+          "name": "2days-policy", // Name of the lifecycle policy
+          "rollover_alias": "snap-web-catalina" // Rollover alias
+        },
+        // Other settings like number_of_shards, number_of_replicas, etc.
+        "number_of_shards": "1",
+        "number_of_replicas": "1"
+      }
+    }
+  }
+}
+PUT /snap-web-catalina-000001 
+{
+  "aliases": {
+    "snap-web-catalina": {
+      "is_write_index": true // Indicates this is the write index for the alias
+    }
+  }
+}
+
+PUT _index_template/snap-cms-catalina
+{
+  "index_patterns": [
+    "snap-cms-catalina-*"
+  ], // Pattern for matching index names
+  "template": {
+    "settings": {
+      "index": {
+        "lifecycle": {
+          "name": "2days-policy", // Name of the lifecycle policy
+          "rollover_alias": "snap-cms-catalina" // Rollover alias
+        },
+        // Other settings like number_of_shards, number_of_replicas, etc.
+        "number_of_shards": "1",
+        "number_of_replicas": "1"
+      }
+    }
+  }
+}
+PUT /snap-cms-catalina-000001 
+{
+  "aliases": {
+    "snap-cms-catalina": {
+      "is_write_index": true // Indicates this is the write index for the alias
+    }
+  }
+}
+
+
+PUT _index_template/solr-catalina
+{
+  "index_patterns": [
+    "solr-catalina-*"
+  ], // Pattern for matching index names
+  "template": {
+    "settings": {
+      "index": {
+        "lifecycle": {
+          "name": "2days-policy", // Name of the lifecycle policy
+          "rollover_alias": "solr-catalina" // Rollover alias
+        },
+        // Other settings like number_of_shards, number_of_replicas, etc.
+        "number_of_shards": "1",
+        "number_of_replicas": "1"
+      }
+    }
+  }
+}
+PUT /solr-catalina-000001 
+{
+  "aliases": {
+    "solr-catalina": {
+      "is_write_index": true // Indicates this is the write index for the alias
+    }
+  }
+}
+
+
+
+PUT _index_template/snap-web-access
+{
+  "index_patterns": [
+    "snap-web-access-*"
+  ], // Pattern for matching index names
+  "template": {
+    "settings": {
+      "index": {
+        "lifecycle": {
+          "name": "2days-policy", // Name of the lifecycle policy
+          "rollover_alias": "snap-web-access" // Rollover alias
+        },
+        // Other settings like number_of_shards, number_of_replicas, etc.
+        "number_of_shards": "1",
+        "number_of_replicas": "1"
+      }
+    }
+  }
+}
+PUT /snap-web-access-000001 
+{
+  "aliases": {
+    "snap-web-access": {
+      "is_write_index": true // Indicates this is the write index for the alias
+    }
+  }
+}
+
+
+PUT _index_template/solr-access
+{
+  "index_patterns": [
+    "solr-access-*"
+  ],
+  "template": {
+    "settings": {
+      "index": {
+        "lifecycle": {
+          "name": "2days-policy",
+          "rollover_alias": "solr-access"
+        },
+        "number_of_shards": "1",
+        "number_of_replicas": "1"
+      }
+    }
+  }
+}
+PUT /solr-access-000001 
+{
+  "aliases": {
+    "solr-access": {
+      "is_write_index": true
+    }
+  }
+}

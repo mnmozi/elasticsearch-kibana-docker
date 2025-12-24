@@ -1,0 +1,26 @@
+# Environment files with secrets
+.env
+*.env.local
+
+# macOS
+.DS_Store
+
+# Editor files
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+
+# Test files
+test
+
+# Certificate files (should be managed separately)
+*.pem
+*.key
+*.crt
+
+# Elasticsearch data
+elasticsearch/data/
+kibana/data/
